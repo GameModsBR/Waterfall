@@ -26,6 +26,22 @@ function cleanupPatches {
     done
 }
 
+# Fork-specific patches are numbered from 9000 up so they always apply after upstream's patches.
+# git format-patch numbers patches sequentially, so give them back the numbers they had before.
+function restoreForkPatchNumbers {
+    echo "$1" | while read -r forkPatch; do
+        if [ -z "$forkPatch" ]; then
+            continue
+        fi
+        name="${forkPatch:5}"
+        for patch in [0-9][0-9][0-9][0-9]-"$name"; do
+            if [ -e "$patch" ] && [ "$patch" != "$forkPatch" ]; then
+                mv -f "$patch" "$forkPatch"
+            fi
+        done
+    done
+}
+
 function savePatches {
     what=$1
     what_name=$(basename "$what")
@@ -33,6 +49,13 @@ function savePatches {
     echo "Formatting patches for $what..."
 
     cd "$basedir/${what_name}-Patches/"
+    forkPatches=""
+    for patch in 9[0-9][0-9][0-9]-*.patch; do
+        if [ -e "$patch" ]; then
+            forkPatches="$forkPatches$patch"$'\n'
+        fi
+    done
+
     if [ -d "$basedir/$target/.git/rebase-apply" ]; then
         # in middle of a rebase, be smarter
         echo "REBASE DETECTED - PARTIAL SAVE"
@@ -51,6 +74,8 @@ function savePatches {
     cd "$basedir/$target"
 
     git format-patch --no-stat -N -o "$basedir/${what_name}-Patches/" upstream/upstream >/dev/null
+    cd "$basedir/${what_name}-Patches/"
+    restoreForkPatchNumbers "$forkPatches"
     cd "$basedir"
     git add -A "$basedir/${what_name}-Patches"
     cleanupPatches "$basedir/${what_name}-Patches"

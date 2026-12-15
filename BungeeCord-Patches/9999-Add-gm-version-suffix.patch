@@ -1,0 +1,509 @@
+From 46ec20cfaccaf14226bc3437afa2ad4f4ec77744 Mon Sep 17 00:00:00 2001
+From: Lobo Metalurgico <43734867+LoboMetalurgico@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 23:36:35 -0300
+Subject: [PATCH] Add -gm version suffix
+
+Marks GameMods builds so they can be told apart from upstream Waterfall builds, both at runtime and in the published Maven artifacts.
+
+diff --git a/api/pom.xml b/api/pom.xml
+index 1e9c0a54..19439723 100644
+--- a/api/pom.xml
++++ b/api/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-api</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-API</name>
+diff --git a/bootstrap/pom.xml b/bootstrap/pom.xml
+index ce60efda..323c5556 100644
+--- a/bootstrap/pom.xml
++++ b/bootstrap/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-bootstrap</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Bootstrap</name>
+diff --git a/chat/pom.xml b/chat/pom.xml
+index 3d3be1c4..aa812ea4 100644
+--- a/chat/pom.xml
++++ b/chat/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-chat</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Chat</name>
+diff --git a/config/pom.xml b/config/pom.xml
+index 5b2e859d..3bfd1587 100644
+--- a/config/pom.xml
++++ b/config/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-config</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Config</name>
+diff --git a/dialog/pom.xml b/dialog/pom.xml
+index 54782179..736c4515 100644
+--- a/dialog/pom.xml
++++ b/dialog/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-dialog</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Dialog</name>
+diff --git a/event/pom.xml b/event/pom.xml
+index f15f7406..7c413da2 100644
+--- a/event/pom.xml
++++ b/event/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-event</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Event</name>
+diff --git a/log/pom.xml b/log/pom.xml
+index 9a01d3b0..341423e2 100644
+--- a/log/pom.xml
++++ b/log/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-log</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Log</name>
+diff --git a/log4j/pom.xml b/log4j/pom.xml
+index c4692781..c773b32e 100644
+--- a/log4j/pom.xml
++++ b/log4j/pom.xml
+@@ -5,13 +5,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-log4j</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Log4J</name>
+diff --git a/maven-resolver/pom.xml b/maven-resolver/pom.xml
+index d6ef41af..f0b3b008 100644
+--- a/maven-resolver/pom.xml
++++ b/maven-resolver/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-maven-resolver</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>BungeeCord-Maven-Resolver</name>
+diff --git a/module/cmd-alert/pom.xml b/module/cmd-alert/pom.xml
+index 7da71d75..dd192d72 100644
+--- a/module/cmd-alert/pom.xml
++++ b/module/cmd-alert/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-module</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-module-cmd-alert</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>cmd_alert</name>
+diff --git a/module/cmd-find/pom.xml b/module/cmd-find/pom.xml
+index 9e4e3369..e4853753 100644
+--- a/module/cmd-find/pom.xml
++++ b/module/cmd-find/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-module</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-module-cmd-find</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>cmd_find</name>
+diff --git a/module/cmd-kick/pom.xml b/module/cmd-kick/pom.xml
+index 28d923a1..d6df2964 100644
+--- a/module/cmd-kick/pom.xml
++++ b/module/cmd-kick/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-module</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-module-cmd-kick</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>cmd_kick</name>
+diff --git a/module/cmd-list/pom.xml b/module/cmd-list/pom.xml
+index eb0f7c0e..c522f6f0 100644
+--- a/module/cmd-list/pom.xml
++++ b/module/cmd-list/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-module</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-module-cmd-list</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>cmd_list</name>
+diff --git a/module/cmd-send/pom.xml b/module/cmd-send/pom.xml
+index 059f606c..0506baef 100644
+--- a/module/cmd-send/pom.xml
++++ b/module/cmd-send/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-module</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-module-cmd-send</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>cmd_send</name>
+diff --git a/module/cmd-server/pom.xml b/module/cmd-server/pom.xml
+index 7aeabfef..18e4d8f3 100644
+--- a/module/cmd-server/pom.xml
++++ b/module/cmd-server/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-module</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-module-cmd-server</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>cmd_server</name>
+diff --git a/module/pom.xml b/module/pom.xml
+index 5c0fda9a..e5d38c2f 100644
+--- a/module/pom.xml
++++ b/module/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-module</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>pom</packaging>
+ 
+     <name>Waterfall Modules</name>
+diff --git a/module/reconnect-yaml/pom.xml b/module/reconnect-yaml/pom.xml
+index 0e674f74..e40f4c6f 100644
+--- a/module/reconnect-yaml/pom.xml
++++ b/module/reconnect-yaml/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-module</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-module-reconnect-yaml</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>reconnect_yaml</name>
+diff --git a/native/pom.xml b/native/pom.xml
+index ae5a1f63..5d034e58 100644
+--- a/native/pom.xml
++++ b/native/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-native</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Native</name>
+diff --git a/nbt/pom.xml b/nbt/pom.xml
+index be74fd49..cec98bef 100644
+--- a/nbt/pom.xml
++++ b/nbt/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-nbt</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-NBT</name>
+diff --git a/pom.xml b/pom.xml
+index e1ffc465..6fdaa538 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -6,12 +6,12 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-super</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-parent</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>pom</packaging>
+ 
+     <name>Waterfall-Parent</name>
+diff --git a/protocol/pom.xml b/protocol/pom.xml
+index f8d3a4dc..3b6d9f4f 100644
+--- a/protocol/pom.xml
++++ b/protocol/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-protocol</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Protocol</name>
+diff --git a/proxy/pom.xml b/proxy/pom.xml
+index 8051083a..81daab7e 100644
+--- a/proxy/pom.xml
++++ b/proxy/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-proxy</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Proxy</name>
+diff --git a/query/pom.xml b/query/pom.xml
+index 7f2bc955..c2333b41 100644
+--- a/query/pom.xml
++++ b/query/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-query</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Query</name>
+diff --git a/serializer/pom.xml b/serializer/pom.xml
+index d15938de..38764bd1 100644
+--- a/serializer/pom.xml
++++ b/serializer/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-serializer</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-Serializer</name>
+diff --git a/slf4j/pom.xml b/slf4j/pom.xml
+index 2d284b33..0c76e797 100644
+--- a/slf4j/pom.xml
++++ b/slf4j/pom.xml
+@@ -6,13 +6,13 @@
+     <parent>
+         <groupId>io.github.waterfallmc</groupId>
+         <artifactId>waterfall-parent</artifactId>
+-        <version>26.1-R0.1-SNAPSHOT</version>
++        <version>26.1-R0.1-gm-SNAPSHOT</version>
+         <relativePath>../pom.xml</relativePath>
+     </parent>
+ 
+     <groupId>io.github.waterfallmc</groupId>
+     <artifactId>waterfall-slf4j</artifactId>
+-    <version>26.1-R0.1-SNAPSHOT</version>
++    <version>26.1-R0.1-gm-SNAPSHOT</version>
+     <packaging>jar</packaging>
+ 
+     <name>Waterfall-SLF4J</name>
+-- 
+2.50.0.windows.1
+
