@@ -10,6 +10,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
       - name: Install Java
@@ -23,8 +26,21 @@ jobs:
           git config --global user.email "no-reply@github.com"
           git config --global user.name "Github Actions"
           ./waterfall p
+      - name: Add -gm version suffix
+        run: |
+          version=$(sed -n '/<artifactId>waterfall-parent<\/artifactId>/{n;s/.*<version>\(.*\)<\/version>.*/\1/p;q}' Waterfall-Proxy/pom.xml)
+          if [ -z "$version" ]; then
+            echo "Could not read the version from Waterfall-Proxy/pom.xml" >&2
+            exit 1
+          fi
+          case "$version" in
+            *-SNAPSHOT) new_version="${version%-SNAPSHOT}-gm-SNAPSHOT" ;;
+            *) new_version="$version-gm" ;;
+          esac
+          echo "Version: $version -> $new_version"
+          find Waterfall-Proxy -name pom.xml -exec sed -i "s|<version>$version</version>|<version>$new_version</version>|g" {} +
       - name: build
-        run: mvn clean install javadoc:javadoc -B
+        run: mvn clean install javadoc:javadoc -B -Dbuild.number=${{ github.run_number }}
       - name: Upload Waterfall jar
         uses: actions/upload-artifact@v4
         with:
@@ -32,3 +48,12 @@ jobs:
           path: Waterfall-Proxy/bootstrap/target/Waterfall.jar
           if-no-files-found: error
           retention-days: 30
+      - name: Publish API to GitHub Packages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          repo="${GITHUB_REPOSITORY,,}"
+          mvn deploy -B -pl Waterfall-Proxy/api -am -DskipTests \
+            -Dbuild.number=${{ github.run_number }} \
+            -DaltDeploymentRepository=github::https://maven.pkg.github.com/$repo
