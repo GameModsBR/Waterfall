@@ -35,12 +35,13 @@ jobs:
           path: Waterfall-Proxy/bootstrap/target/Waterfall.jar
           if-no-files-found: error
           retention-days: 30
-      - name: Publish API to GitHub Packages
+      - name: Publish API and Proxy to GitHub Packages
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           repo="${GITHUB_REPOSITORY,,}"
-          mvn deploy -B -pl Waterfall-Proxy/api -am -DskipTests \
+          mvn deploy -B -pl Waterfall-Proxy/api,Waterfall-Proxy/proxy -am -DskipTests \
+            -Dmaven.deploy.skip=false \
             -Dbuild.number=${{ github.run_number }} \
             -DaltDeploymentRepository=github::https://maven.pkg.github.com/$repo
