@@ -1,4 +1,4 @@
-From 7df0cbec3cd69060f8c09085d4482d0f55a16f76 Mon Sep 17 00:00:00 2001
+From ba9e515bc765f761d19b304f5b9e4cb565485d0c Mon Sep 17 00:00:00 2001
 From: phenomax <phenomax@revayd.net>
 Date: Thu, 10 Aug 2017 18:41:17 +0200
 Subject: [PATCH] Providing access to the player's LoginResult on LoginEvent
@@ -51,10 +51,10 @@ similarity index 100%
 rename from proxy/src/main/java/net/md_5/bungee/connection/LoginResult.java
 rename to api/src/main/java/net/md_5/bungee/connection/LoginResult.java
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-index b1cce2ff..829e4d91 100644
+index 9e6bd437..2325304e 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-@@ -49,6 +49,7 @@ import net.md_5.bungee.api.event.PostLoginEvent;
+@@ -54,6 +54,7 @@ import net.md_5.bungee.api.event.PostLoginEvent;
  import net.md_5.bungee.api.event.PreLoginEvent;
  import net.md_5.bungee.api.event.ProxyPingEvent;
  import net.md_5.bungee.api.event.ServerConnectEvent;
@@ -62,7 +62,7 @@ index b1cce2ff..829e4d91 100644
  import net.md_5.bungee.http.HttpClient;
  import net.md_5.bungee.jni.cipher.BungeeCipher;
  import net.md_5.bungee.netty.ChannelWrapper;
-@@ -703,7 +704,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
+@@ -709,7 +710,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
          };
  
          // fire login event
@@ -72,5 +72,5 @@ index b1cce2ff..829e4d91 100644
  
      private void finish2()
 -- 
-2.56.1
+2.50.0.windows.1
 

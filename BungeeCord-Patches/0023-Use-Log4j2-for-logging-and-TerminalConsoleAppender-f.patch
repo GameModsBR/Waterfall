@@ -1,4 +1,4 @@
-From 5ee87ed82c138da05d31bc77f1d52dc69c24cb00 Mon Sep 17 00:00:00 2001
+From fdc376221ec937a7d6a48e5bcd694d368fd3606d Mon Sep 17 00:00:00 2001
 From: Minecrell <minecrell@minecrell.net>
 Date: Fri, 22 Sep 2017 12:46:47 +0200
 Subject: [PATCH] Use Log4j2 for logging and TerminalConsoleAppender for
@@ -200,7 +200,7 @@ index 00000000..cfd039cd
 +    </Loggers>
 +</Configuration>
 diff --git a/pom.xml b/pom.xml
-index 10ad59f5..e1ffc465 100644
+index f5dfd960..e62a016f 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -58,14 +58,15 @@
@@ -243,7 +243,7 @@ index 10ad59f5..e1ffc465 100644
                      </annotationProcessorPaths>
                  </configuration>
              </plugin>
-@@ -293,6 +302,11 @@
+@@ -294,6 +303,11 @@
                                      <ignoreClasses>
                                          <ignoreClass>org.jline.terminal.impl.ffm.*</ignoreClass>
                                      </ignoreClasses>
@@ -655,5 +655,5 @@ index 6788fbe7..00000000
 -    }
 -}
 -- 
-2.56.1
+2.50.0.windows.1
 

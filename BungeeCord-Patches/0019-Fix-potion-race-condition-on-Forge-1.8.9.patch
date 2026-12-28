@@ -1,4 +1,4 @@
-From acc411785cb99c1d4d1dd34faef0a46b5566d940 Mon Sep 17 00:00:00 2001
+From 6ec0502591cf50273fc0316a08ab1e57452bdf21 Mon Sep 17 00:00:00 2001
 From: Aaron Hill <aa1ronham@gmail.com>
 Date: Wed, 2 Dec 2026 11:35:29 +0000
 Subject: [PATCH] Fix potion race condition on Forge 1.8.9
@@ -24,10 +24,10 @@ index 638ff3de..d9a7afa6 100644
 +    // Waterfall end
  }
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java b/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
-index 5a167ab7..e4eca96d 100644
+index 2458047c..d426275e 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
-@@ -1073,6 +1073,31 @@ public enum Protocol
+@@ -1071,6 +1071,31 @@ public enum Protocol
      };
      /*========================================================================*/
      public static final int MAX_PACKET_ID = 0xFF;
@@ -219,7 +219,7 @@ index aaa01e77..a27cbe5d 100644
              registerChannel( ForgeConstants.FML_HANDSHAKE_TAG );
              registerChannel( ForgeConstants.FORGE_REGISTER );
 diff --git a/proxy/src/main/java/net/md_5/bungee/UserConnection.java b/proxy/src/main/java/net/md_5/bungee/UserConnection.java
-index d4131d98..afad4a9d 100644
+index 51aa0dbf..17445aaa 100644
 --- a/proxy/src/main/java/net/md_5/bungee/UserConnection.java
 +++ b/proxy/src/main/java/net/md_5/bungee/UserConnection.java
 @@ -145,6 +145,10 @@ public final class UserConnection implements ProxiedPlayer
@@ -234,10 +234,10 @@ index d4131d98..afad4a9d 100644
      @Setter
      private String lastCommandTabbed;
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index 46ff9f83..65b1338f 100644
+index c7a3c11a..7434b932 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-@@ -765,6 +765,33 @@ public class DownstreamBridge extends PacketHandler
+@@ -768,6 +768,33 @@ public class DownstreamBridge extends PacketHandler
          }
      }
  
@@ -304,5 +304,5 @@ index d15044f4..b35af44b 100644
       * Sends the server mod list to the client, or stores it for sending later.
       *
 -- 
-2.56.1
+2.50.0.windows.1
 

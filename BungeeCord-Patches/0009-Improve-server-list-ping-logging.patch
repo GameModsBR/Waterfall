@@ -1,4 +1,4 @@
-From 59dcea328d041b8b058bb451d2df1ec0402c0b72 Mon Sep 17 00:00:00 2001
+From d45d48276e893620b4e345f0ee8914b67c6d8123 Mon Sep 17 00:00:00 2001
 From: Janmm14 <computerjanimaus@yahoo.de>
 Date: Sat, 12 Dec 2015 23:43:30 +0100
 Subject: [PATCH] Improve server list ping logging
@@ -19,10 +19,10 @@ index b5e1c026..81e33fab 100644
      }
  }
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-index 63215591..b1cce2ff 100644
+index 512c0d73..9e6bd437 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-@@ -862,20 +862,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
+@@ -868,20 +868,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
      @Override
      public String toString()
      {
@@ -57,5 +57,5 @@ index f8eaedcd..ec35f2b6 100644
      }
  }
 -- 
-2.56.1
+2.50.0.windows.1
 

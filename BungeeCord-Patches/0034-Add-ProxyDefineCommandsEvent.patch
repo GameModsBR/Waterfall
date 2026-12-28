@@ -1,4 +1,4 @@
-From 4199fbb10a936216de3938480747a4bf3adeeed0 Mon Sep 17 00:00:00 2001
+From 45bafb4da6e43af656623105cce31f278eb436c9 Mon Sep 17 00:00:00 2001
 From: Shane Freeder <theboyetronic@gmail.com>
 Date: Thu, 14 Mar 2019 07:44:06 +0000
 Subject: [PATCH] Add ProxyDefineCommandsEvent
@@ -58,10 +58,10 @@ index 00000000..471f096d
 +
 +}
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index 9b2a8022..aecb5267 100644
+index e406acdf..b9c9c735 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-@@ -805,9 +805,22 @@ public class DownstreamBridge extends PacketHandler
+@@ -808,9 +808,22 @@ public class DownstreamBridge extends PacketHandler
      {
          boolean modified = false;
  
@@ -87,5 +87,5 @@ index 9b2a8022..aecb5267 100644
                  boolean insertDummy = true;
  
 -- 
-2.56.1
+2.50.0.windows.1
 

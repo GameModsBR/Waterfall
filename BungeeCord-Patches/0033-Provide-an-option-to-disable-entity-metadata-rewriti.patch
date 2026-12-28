@@ -1,4 +1,4 @@
-From 99e021e639c29a7c37aa7556b8450bd729ffab85 Mon Sep 17 00:00:00 2001
+From 9f7dc003ac6ae5e47d8b1f3418f2bbbb32743e90 Mon Sep 17 00:00:00 2001
 From: Shane Freeder <theboyetronic@gmail.com>
 Date: Mon, 14 Jan 2019 03:35:21 +0000
 Subject: [PATCH] Provide an option to disable entity metadata rewriting
@@ -112,10 +112,10 @@ index 6fd79efb..9193de77 100644
                      (byte) 0, login.getDeathLocation(), login.getPortalCooldown(), login.getSeaLevel() ) );
              if ( user.getPendingConnection().getVersion() >= ProtocolConstants.MINECRAFT_1_14 )
 diff --git a/proxy/src/main/java/net/md_5/bungee/UserConnection.java b/proxy/src/main/java/net/md_5/bungee/UserConnection.java
-index afad4a9d..a931998f 100644
+index 17445aaa..62637450 100644
 --- a/proxy/src/main/java/net/md_5/bungee/UserConnection.java
 +++ b/proxy/src/main/java/net/md_5/bungee/UserConnection.java
-@@ -914,4 +914,10 @@ public final class UserConnection implements ProxiedPlayer
+@@ -942,4 +942,10 @@ public final class UserConnection implements ProxiedPlayer
  
          unsafe.sendPacket( new ServerLinks( links ) );
      }
@@ -127,10 +127,10 @@ index afad4a9d..a931998f 100644
 +    // Waterfall end
  }
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index 65b1338f..9b2a8022 100644
+index 7434b932..e406acdf 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-@@ -769,6 +769,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -772,6 +772,7 @@ public class DownstreamBridge extends PacketHandler
      @Override
      public void handle(net.md_5.bungee.protocol.packet.EntityEffect entityEffect) throws Exception
      {
@@ -138,7 +138,7 @@ index 65b1338f..9b2a8022 100644
          // Don't send any potions when switching between servers (which involves a handshake), which can trigger a race
          // condition on the client.
          if ( con.getForgeClientHandler().isForgeUser() && !con.getForgeClientHandler().isHandshakeComplete() )
-@@ -785,6 +786,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -788,6 +789,7 @@ public class DownstreamBridge extends PacketHandler
      @Override
      public void handle(net.md_5.bungee.protocol.packet.EntityRemoveEffect removeEffect) throws Exception
      {
@@ -215,5 +215,5 @@ index 00000000..cb81d1dd
 +// Waterfall end
 \ No newline at end of file
 -- 
-2.56.1
+2.50.0.windows.1
 

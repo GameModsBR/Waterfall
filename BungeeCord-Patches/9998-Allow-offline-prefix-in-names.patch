@@ -1,0 +1,54 @@
+From e756783521884eac4c5d438fc414569fc8de4e43 Mon Sep 17 00:00:00 2001
+From: Lobo Metalurgico <43734867+LoboMetalurgico@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 22:45:00 -0300
+Subject: [PATCH] Allow offline prefix in names
+
+A leading '!' lets players without a premium account ask for an offline login when their name belongs to a premium account. BungeeBoard strips it on PreLoginEvent, but the name validation rejected the connection before the event was called.
+
+diff --git a/proxy/src/main/java/net/md_5/bungee/util/AllowedCharacters.java b/proxy/src/main/java/net/md_5/bungee/util/AllowedCharacters.java
+index fc18913c..6fce232f 100644
+--- a/proxy/src/main/java/net/md_5/bungee/util/AllowedCharacters.java
++++ b/proxy/src/main/java/net/md_5/bungee/util/AllowedCharacters.java
+@@ -32,7 +32,9 @@ public final class AllowedCharacters
+             return false;
+         }
+ 
+-        for ( int index = 0, len = name.length(); index < len; index++ )
++        // GameMods - A leading '!' asks for an offline login, plugins must strip it on PreLoginEvent
++        int start = ( onlineMode && name.length() > 1 && name.charAt( 0 ) == '!' ) ? 1 : 0;
++        for ( int index = start, len = name.length(); index < len; index++ )
+         {
+             if ( !isNameAllowedCharacter( name.charAt( index ), onlineMode ) )
+             {
+diff --git a/proxy/src/test/java/net/md_5/bungee/util/AllowedCharactersTest.java b/proxy/src/test/java/net/md_5/bungee/util/AllowedCharactersTest.java
+new file mode 100644
+index 00000000..3170e6b5
+--- /dev/null
++++ b/proxy/src/test/java/net/md_5/bungee/util/AllowedCharactersTest.java
+@@ -0,0 +1,23 @@
++package net.md_5.bungee.util;
++
++import static org.junit.jupiter.api.Assertions.*;
++import org.junit.jupiter.api.Test;
++
++public class AllowedCharactersTest
++{
++
++    @Test
++    public void testOfflinePrefix()
++    {
++        assertTrue( AllowedCharacters.isValidName( "Notch", true ) );
++        assertTrue( AllowedCharacters.isValidName( "!Notch", true ) );
++        assertTrue( AllowedCharacters.isValidName( "!123456789012345", true ) );
++
++        assertFalse( AllowedCharacters.isValidName( "!", true ) );
++        assertFalse( AllowedCharacters.isValidName( "!!Notch", true ) );
++        assertFalse( AllowedCharacters.isValidName( "No!tch", true ) );
++        assertFalse( AllowedCharacters.isValidName( "Notch!", true ) );
++        assertFalse( AllowedCharacters.isValidName( "!No-tch", true ) );
++        assertFalse( AllowedCharacters.isValidName( "!1234567890123456", true ) );
++    }
++}
+-- 
+2.50.0.windows.1
+

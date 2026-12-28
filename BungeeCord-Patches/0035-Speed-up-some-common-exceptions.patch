@@ -1,4 +1,4 @@
-From 144dd97a15ac8a3caefc618d161bc7043a7566f0 Mon Sep 17 00:00:00 2001
+From 61a053aa9de02aa41ee2612e6cd54a36db590533 Mon Sep 17 00:00:00 2001
 From: Shane Freeder <theboyetronic@gmail.com>
 Date: Mon, 25 Nov 2019 19:54:06 +0000
 Subject: [PATCH] Speed up some common exceptions
@@ -172,10 +172,10 @@ index 237955ab..d0bd4d75 100644
 +    // Waterfall end
  }
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-index 500a8f3c..dc63691d 100644
+index fe34de4d..06e86528 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-@@ -24,6 +24,8 @@ import javax.crypto.SecretKey;
+@@ -28,6 +28,8 @@ import javax.crypto.SecretKey;
  import lombok.AllArgsConstructor;
  import lombok.Data;
  import lombok.EqualsAndHashCode;
@@ -184,7 +184,7 @@ index 500a8f3c..dc63691d 100644
  import lombok.Getter;
  import lombok.RequiredArgsConstructor;
  import lombok.ToString;
-@@ -553,6 +555,14 @@ public class InitialHandler extends PacketHandler implements PendingConnection
+@@ -559,6 +561,14 @@ public class InitialHandler extends PacketHandler implements PendingConnection
              Preconditions.checkState( EncryptionUtil.check( loginRequest.getPublicKey(), encryptResponse, request ), "Invalid verification" );
  
              SecretKey sharedKey = EncryptionUtil.getSecret( encryptResponse, request );
@@ -200,13 +200,13 @@ index 500a8f3c..dc63691d 100644
  
              MessageDigest sha = MessageDigest.getInstance( "SHA-1" );
 diff --git a/query/src/main/java/net/md_5/bungee/query/QueryHandler.java b/query/src/main/java/net/md_5/bungee/query/QueryHandler.java
-index ac99d02c..0c1ecfb8 100644
+index d1b96cff..49782c03 100644
 --- a/query/src/main/java/net/md_5/bungee/query/QueryHandler.java
 +++ b/query/src/main/java/net/md_5/bungee/query/QueryHandler.java
 @@ -32,6 +32,7 @@ public class QueryHandler extends SimpleChannelInboundHandler<DatagramPacket>
      /*========================================================================*/
      private final Random random = new Random();
-     private final Cache<InetAddress, QuerySession> sessions = CacheBuilder.newBuilder().expireAfterWrite( 30, TimeUnit.SECONDS ).build();
+     private final Cache<InetAddress, QuerySession> sessions = CacheBuilder.newBuilder().expireAfterWrite( Duration.ofSeconds( 30 ) ).build();
 +    private static io.github.waterfallmc.waterfall.utils.FastException cachedNoSessionException = new io.github.waterfallmc.waterfall.utils.FastException("No Session!");
  
      private void writeShort(ByteBuf buf, int s)
@@ -221,5 +221,5 @@ index ac99d02c..0c1ecfb8 100644
  
              // Waterfall start
 -- 
-2.56.1
+2.50.0.windows.1
 

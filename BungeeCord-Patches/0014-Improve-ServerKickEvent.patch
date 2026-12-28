@@ -1,4 +1,4 @@
-From f6b9a58ca0f19a7d5a10e8efd98e73f44fe164d1 Mon Sep 17 00:00:00 2001
+From 08829554d2763c715f77304efd9445871cb92b1d Mon Sep 17 00:00:00 2001
 From: Nathan Poirier <nathan@poirier.io>
 Date: Tue, 28 Jun 2016 23:00:49 -0500
 Subject: [PATCH] Improve ServerKickEvent
@@ -81,10 +81,10 @@ index aaf678b7..6fd79efb 100644
          {
              // Pre cancel the event if we are going to try another server
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index 8a5789c1..46ff9f83 100644
+index 29c70b46..c7a3c11a 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-@@ -660,10 +660,14 @@ public class DownstreamBridge extends PacketHandler
+@@ -663,10 +663,14 @@ public class DownstreamBridge extends PacketHandler
      public void handle(Kick kick) throws Exception
      {
          ServerInfo def = con.updateAndGetNextServer( server.getInfo() );
@@ -101,5 +101,5 @@ index 8a5789c1..46ff9f83 100644
          {
              con.connectNow( event.getCancelServer(), ServerConnectEvent.Reason.KICK_REDIRECT );
 -- 
-2.56.1
+2.50.0.windows.1
 

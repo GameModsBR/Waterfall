@@ -1,14 +1,14 @@
-From 092940c78e0c0cf1668fda80e1cc1ba4761e29c4 Mon Sep 17 00:00:00 2001
+From 21c8c408eab7efa22410ba94a5c688ba994dd7b6 Mon Sep 17 00:00:00 2001
 From: theminecoder <theminecoder.dev@gmail.com>
 Date: Sun, 19 Jul 2020 10:18:23 +1000
 Subject: [PATCH] Add auth url option
 
 
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-index dc63691d..30daaf47 100644
+index 06e86528..61260616 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-@@ -92,6 +92,8 @@ import net.md_5.bungee.util.QuietException;
+@@ -98,6 +98,8 @@ import net.md_5.bungee.util.QuietException;
  public class InitialHandler extends PacketHandler implements PendingConnection
  {
  
@@ -17,7 +17,7 @@ index dc63691d..30daaf47 100644
      private final BungeeCord bungee;
      private ChannelWrapper ch;
      @Getter
-@@ -580,7 +582,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
+@@ -586,7 +588,7 @@ public class InitialHandler extends PacketHandler implements PendingConnection
          String encodedHash = URLEncoder.encode( serverHash, "UTF-8" );
  
          String preventProxy = ( BungeeCord.getInstance().config.isPreventProxyConnections() && getSocketAddress() instanceof InetSocketAddress ) ? "&ip=" + URLEncoder.encode( getAddress().getAddress().getHostAddress(), "UTF-8" ) : "";
@@ -27,5 +27,5 @@ index dc63691d..30daaf47 100644
          Callback<String> handler = new Callback<String>()
          {
 -- 
-2.56.1
+2.50.0.windows.1
 

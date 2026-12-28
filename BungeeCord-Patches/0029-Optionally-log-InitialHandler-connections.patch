@@ -1,4 +1,4 @@
-From 57a872031a4c0249b5d6aae9e2a5e5d09da73d3a Mon Sep 17 00:00:00 2001
+From 7eca1b864694a2bb5206a3625c2c52d51ccf40d8 Mon Sep 17 00:00:00 2001
 From: Gabriele C <sgdc3.mail@gmail.com>
 Date: Thu, 8 Feb 2018 19:10:52 +0100
 Subject: [PATCH] Optionally log InitialHandler connections
@@ -58,10 +58,10 @@ index 421758f3..5571a03f 100644
      public String getGameVersion() {
          return gameVersion;
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-index 829e4d91..500a8f3c 100644
+index 2325304e..fe34de4d 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-@@ -407,7 +407,10 @@ public class InitialHandler extends PacketHandler implements PendingConnection
+@@ -413,7 +413,10 @@ public class InitialHandler extends PacketHandler implements PendingConnection
              case 3:
                  transferred = handshake.getRequestedProtocol() == 3;
                  // Login
@@ -74,5 +74,5 @@ index 829e4d91..500a8f3c 100644
                  ch.setProtocol( Protocol.LOGIN );
  
 -- 
-2.56.1
+2.50.0.windows.1
 

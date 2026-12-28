@@ -1,4 +1,4 @@
-From 674518598062eec3030971bde5721e7245880fa6 Mon Sep 17 00:00:00 2001
+From dbc697123a26f07bab31333b17dd8dd877239cbd Mon Sep 17 00:00:00 2001
 From: Shane Freeder <theboyetronic@gmail.com>
 Date: Sun, 15 Oct 2023 00:36:38 +0100
 Subject: [PATCH] Prevent proxy commands from breaking the chat chain system
@@ -20,10 +20,10 @@ index d9a7afa6..aebe945f 100644
 +    // Waterfall end
  }
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java b/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
-index e4eca96d..344fd627 100644
+index d426275e..cbc251bd 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
-@@ -768,6 +768,16 @@ public enum Protocol
+@@ -767,6 +767,16 @@ public enum Protocol
                      map( ProtocolConstants.MINECRAFT_1_21_6, 0x08 ),
                      map( ProtocolConstants.MINECRAFT_26_1, 0x09 )
              );
@@ -137,5 +137,5 @@ index 9d3d0d45..fdf11eaf 100644
          throw CancelSendSignal.INSTANCE;
      }
 -- 
-2.56.1
+2.50.0.windows.1
 

@@ -1,4 +1,4 @@
-From a10e11f4cf52d6c706ef22f5d556fbf0d6744e8b Mon Sep 17 00:00:00 2001
+From aaea998ba5a2063975b1edbea3bedc8ff7257a1d Mon Sep 17 00:00:00 2001
 From: Tux <write@imaginarycode.com>
 Date: Wed, 21 Dec 2016 03:13:03 -0500
 Subject: [PATCH] Optionally use async Netty DNS resolver
@@ -79,13 +79,13 @@ index 90acf877..421758f3 100644
 +
  }
 diff --git a/proxy/src/main/java/net/md_5/bungee/http/HttpClient.java b/proxy/src/main/java/net/md_5/bungee/http/HttpClient.java
-index 0bfcc94e..9756589e 100644
+index 333ebc3b..d6a9c173 100644
 --- a/proxy/src/main/java/net/md_5/bungee/http/HttpClient.java
 +++ b/proxy/src/main/java/net/md_5/bungee/http/HttpClient.java
 @@ -28,6 +28,10 @@ public class HttpClient
  
      public static final int TIMEOUT = 5000;
-     private static final Cache<String, InetAddress> addressCache = CacheBuilder.newBuilder().expireAfterWrite( 1, TimeUnit.MINUTES ).build();
+     private static final Cache<String, InetAddress> addressCache = CacheBuilder.newBuilder().expireAfterWrite( Duration.ofMinutes( 1 ) ).build();
 +    // Waterfall Start - optionally use async resolver from Netty
 +    private static final io.netty.resolver.dns.DnsAddressResolverGroup dnsResolverGroup =
 +            new io.netty.resolver.dns.DnsAddressResolverGroup(PipelineUtils.getDatagramChannel(), io.netty.resolver.dns.DefaultDnsServerAddressStreamProvider.INSTANCE);
@@ -170,5 +170,5 @@ index 0bfcc94e..9756589e 100644
 +    // Waterfall End
  }
 -- 
-2.56.1
+2.50.0.windows.1
 

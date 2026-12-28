@@ -1,14 +1,14 @@
-From 848bda17ac4022bd64afaa629a73ebea83f29a69 Mon Sep 17 00:00:00 2001
+From 1a4480eb006365b8d193f0b95b69bb8b71255dcd Mon Sep 17 00:00:00 2001
 From: Shane Freeder <theboyetronic@gmail.com>
 Date: Sat, 20 Jun 2020 18:21:17 +0100
 Subject: [PATCH] Remove version from brand info
 
 
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index 93c6966e..1b10b118 100644
+index b46fbd60..a68451fc 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-@@ -339,7 +339,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -342,7 +342,7 @@ public class DownstreamBridge extends PacketHandler
              Preconditions.checkState( !serverBrand.contains( bungee.getName() ), "Cannot connect proxy to itself!" );
  
              brand = ByteBufAllocator.DEFAULT.heapBuffer();
@@ -18,5 +18,5 @@ index 93c6966e..1b10b118 100644
              brand.release();
              // changes in the packet are ignored so we need to send it manually
 -- 
-2.56.1
+2.50.0.windows.1
 

@@ -1,4 +1,4 @@
-From db311cbb3b7b2e71a2460e3bc2a85f0003762ac6 Mon Sep 17 00:00:00 2001
+From f41751a52470299563f77c39fc3254ef1f0f31ec Mon Sep 17 00:00:00 2001
 From: xDark <aleshkailyashevich@gmail.com>
 Date: Fri, 31 May 2019 08:11:31 +0300
 Subject: [PATCH] Allow to disable tablist rewrite
@@ -50,10 +50,10 @@ index 7126038e..3777ff9c 100644
 +    }
  }
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-index aecb5267..93c6966e 100644
+index b9c9c735..b46fbd60 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/DownstreamBridge.java
-@@ -183,7 +183,7 @@ public class DownstreamBridge extends PacketHandler
+@@ -186,7 +186,7 @@ public class DownstreamBridge extends PacketHandler
      @Override
      public void handle(PlayerListItem playerList) throws Exception
      {
@@ -63,5 +63,5 @@ index aecb5267..93c6966e 100644
      }
  
 -- 
-2.56.1
+2.50.0.windows.1
 

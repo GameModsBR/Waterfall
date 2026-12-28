@@ -1,4 +1,4 @@
-From bdb023d8fbb71c1e0c579def7506080e8b7592b4 Mon Sep 17 00:00:00 2001
+From 9d8e86ef5274205c14252fecd7f90cfa0c3cd12b Mon Sep 17 00:00:00 2001
 From: Techcable <Techcable@techcable.net>
 Date: Wed, 2 Dec 2026 11:25:51 +0000
 Subject: [PATCH] Allow invalid packet ids for forge servers
@@ -40,10 +40,10 @@ index abcb53bb..311f0810 100644
              {
                  packet.read( in, protocol, prot.getDirection(), protocolVersion );
 diff --git a/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java b/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
-index 03a13757..5a167ab7 100644
+index efb889d5..2458047c 100644
 --- a/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
 +++ b/protocol/src/main/java/net/md_5/bungee/protocol/Protocol.java
-@@ -1187,6 +1187,13 @@ public enum Protocol
+@@ -1185,6 +1185,13 @@ public enum Protocol
  
          public final DefinedPacket createPacket(int id, int version)
          {
@@ -57,7 +57,7 @@ index 03a13757..5a167ab7 100644
              ProtocolData protocolData = getProtocolData( version );
              if ( protocolData == null )
              {
-@@ -1194,6 +1201,12 @@ public enum Protocol
+@@ -1192,6 +1199,12 @@ public enum Protocol
              }
              if ( id > MAX_PACKET_ID || id < 0 )
              {
@@ -143,5 +143,5 @@ index 77b27c6f..6010e8b8 100644
          {
              rewriteInt( packet, oldId, newId, readerIndex + packetIdLength );
 -- 
-2.56.1
+2.50.0.windows.1
 

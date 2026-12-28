@@ -1,4 +1,4 @@
-From fc56e4bafb2444c3b06b75721e6c93b45d4d41b5 Mon Sep 17 00:00:00 2001
+From 568c10efba11fe3ad090dd69f5b6958f86e3b763 Mon Sep 17 00:00:00 2001
 From: FivePB <admin@fivepb.me>
 Date: Tue, 16 Nov 2021 21:15:32 +0100
 Subject: [PATCH] Configurable plugin messaging limits
@@ -83,10 +83,10 @@ index 3777ff9c..fcdd247d 100644
 +    }
  }
 diff --git a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-index 30daaf47..ddf2fcda 100644
+index 61260616..2f88042b 100644
 --- a/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
 +++ b/proxy/src/main/java/net/md_5/bungee/connection/InitialHandler.java
-@@ -895,9 +895,10 @@ public class InitialHandler extends PacketHandler implements PendingConnection
+@@ -901,9 +901,10 @@ public class InitialHandler extends PacketHandler implements PendingConnection
  
              for ( String id : content.split( "\0" ) )
              {
@@ -101,5 +101,5 @@ index 30daaf47..ddf2fcda 100644
              }
          } else if ( input.getTag().equals( "UNREGISTER" ) || input.getTag().equals( "minecraft:unregister" ) )
 -- 
-2.56.1
+2.50.0.windows.1
 
