@@ -45,3 +45,30 @@ jobs:
             -Dmaven.deploy.skip=false \
             -Dbuild.number=${{ github.run_number }} \
             -DaltDeploymentRepository=github::https://maven.pkg.github.com/$repo
+      - name: Publish API and Proxy to Nexus
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          NEXUS_URL: ${{ secrets.NEXUS_SNAPSHOT }}
+          NEXUS_USERNAME: ${{ secrets.NEXUS_USER }}
+          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+        run: |
+          if [ -z "$NEXUS_URL" ]; then
+            echo "::error::Secret NEXUS_SNAPSHOT is not set"
+            exit 1
+          fi
+          # setup-java only writes the "github" server, so the Nexus one gets its own settings file
+          cat > "$RUNNER_TEMP/nexus-settings.xml" <<'XML'
+          <settings>
+            <servers>
+              <server>
+                <id>nexus</id>
+                <username>${env.NEXUS_USERNAME}</username>
+                <password>${env.NEXUS_PASSWORD}</password>
+              </server>
+            </servers>
+          </settings>
+          XML
+          mvn deploy -B -s "$RUNNER_TEMP/nexus-settings.xml" -pl Waterfall-Proxy/api,Waterfall-Proxy/proxy -am -DskipTests \
+            -Dmaven.deploy.skip=false \
+            -Dbuild.number=${{ github.run_number }} \
+            -DaltDeploymentRepository=nexus::$NEXUS_URL
