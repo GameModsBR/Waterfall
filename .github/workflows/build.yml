@@ -72,3 +72,23 @@ jobs:
             -Dmaven.deploy.skip=false \
             -Dbuild.number=${{ github.run_number }} \
             -DaltDeploymentRepository=nexus::$NEXUS_URL
+      - name: Publish proxy jar to Nexus releases
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          NEXUS_URL: ${{ secrets.NEXUS_RELEASE }}
+          NEXUS_USERNAME: ${{ secrets.NEXUS_USER }}
+          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+        run: |
+          if [ -z "$NEXUS_URL" ]; then
+            echo "::error::Secret NEXUS_RELEASE is not set"
+            exit 1
+          fi
+          # Same scheme upstream used: the base version followed by -b<build number>
+          base=$(mvn -q -f Waterfall-Proxy/bootstrap/pom.xml help:evaluate -Dexpression=project.version -DforceStdout)
+          version="${base%-SNAPSHOT}-b${{ github.run_number }}"
+          echo "Publishing waterfall-bootstrap $version"
+          mvn -B -s "$RUNNER_TEMP/nexus-settings.xml" deploy:deploy-file \
+            -DrepositoryId=nexus -Durl="$NEXUS_URL" \
+            -Dfile=Waterfall-Proxy/bootstrap/target/Waterfall.jar \
+            -DgroupId=io.github.waterfallmc -DartifactId=waterfall-bootstrap \
+            -Dversion="$version" -Dpackaging=jar -DgeneratePom=true
